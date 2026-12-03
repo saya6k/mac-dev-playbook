@@ -17,7 +17,6 @@ git_user_email: 63517312+saya6k@users.noreply.github.com
 
 homebrew_taps:
   - filosottile/musl-cross
-  - symbioose/tap
 
 homebrew_installed_packages:
   - adb-enhanced
@@ -76,7 +75,7 @@ homebrew_cask_apps:
   - bitwarden
   - caffeine
   - claude-code@latest
-  - symbioose/tap/claude-switcher
+  - codexbar
   - discord
   - element
   - google-chrome
