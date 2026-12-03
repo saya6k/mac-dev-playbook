@@ -1,6 +1,6 @@
 ---
 # Mirrors the linking done by saya6k/dotfiles install.sh (minus Brewfile and uv,
-# since packages are managed by this playbook).
+# since packages are managed by this playbook), plus its Claude Code settings merge.
 
 - name: Clone dotfiles repository.
   ansible.builtin.git:
@@ -47,8 +47,9 @@
     mode: "0755"
   loop:
     - .claude
+    - .claude/hooks
     - .claude/skills
-    - .config/opencode
+    - .homebrew
 
 - name: Define dotfile links.
   ansible.builtin.set_fact:
@@ -58,9 +59,9 @@
       - {src: config/.zshrc, dest: .zshrc}
       - {src: config/.zshrc-local.macos, dest: .zshrc-local}
       - {src: config/AGENTS.md, dest: .claude/CLAUDE.md}
-      - {src: config/AGENTS.md, dest: .config/opencode/AGENTS.md}
-      - {src: config/opencode.json, dest: .config/opencode/opencode.json}
+      - {src: config/claude/hooks/korean-guard.py, dest: .claude/hooks/korean-guard.py}
       - {src: config/claude/skills/agy-delegate, dest: .claude/skills/agy-delegate}
+      - {src: config/homebrew/brew.env, dest: .homebrew/brew.env}
 
 - name: Check existing dotfiles.
   ansible.builtin.stat:
@@ -84,3 +85,32 @@
     state: link
     force: true
   loop: "{{ dotfile_links }}"
+
+# ~/.claude/settings.json is also written by Claude Code itself and holds
+# machine-only keys, so merge the shared keys in instead of linking: repo values
+# win, lists only gain missing items, other keys are left alone.
+- name: Read shared Claude Code settings.
+  ansible.builtin.slurp:
+    src: "{{ dotfiles_dir }}/config/claude/settings.json"
+  register: claude_settings_repo
+
+- name: Check for existing Claude Code settings.
+  ansible.builtin.stat:
+    path: "{{ ansible_env.HOME }}/.claude/settings.json"
+  register: claude_settings_stat
+
+- name: Read existing Claude Code settings.
+  ansible.builtin.slurp:
+    src: "{{ ansible_env.HOME }}/.claude/settings.json"
+  register: claude_settings_current
+  when: claude_settings_stat.stat.exists
+
+- name: Merge shared keys into ~/.claude/settings.json.
+  vars:
+    current: "{{ (claude_settings_current.content | b64decode | from_json) if claude_settings_stat.stat.exists else {} }}"
+    merged: "{{ current | combine(claude_settings_repo.content | b64decode | from_json, recursive=true, list_merge='append_rp') }}"
+  ansible.builtin.copy:
+    dest: "{{ ansible_env.HOME }}/.claude/settings.json"
+    content: "{{ merged | to_nice_json(indent=2, sort_keys=false, ensure_ascii=false) }}\n"
+    mode: "0644"
+  when: merged != current

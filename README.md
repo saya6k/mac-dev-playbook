@@ -47,12 +47,14 @@ upstream 기능 중 아래는 꺼 두었다 (`config.yml`).
 | `config/.gitignore` | `~/.gitignore` |
 | `config/.zshrc` | `~/.zshrc` |
 | `config/.zshrc-local.macos` | `~/.zshrc-local` |
-| `config/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.config/opencode/AGENTS.md` |
-| `config/opencode.json` | `~/.config/opencode/opencode.json` |
+| `config/AGENTS.md` | `~/.claude/CLAUDE.md` |
+| `config/claude/hooks/korean-guard.py` | `~/.claude/hooks/korean-guard.py` |
 | `config/claude/skills/agy-delegate/` | `~/.claude/skills/agy-delegate` |
+| `config/homebrew/brew.env` | `~/.homebrew/brew.env` |
 
 그 자리에 심링크가 아닌 일반 파일이 있으면 `.bak`으로 옮긴 뒤 연결한다.
 git 이름과 이메일은 `config.yml`의 값으로 `~/.gitconfig.local`에 쓴다 (이미 있으면 그대로 둔다).
+`config/claude/settings.json`은 연결하지 않고 `~/.claude/settings.json`에 합친다. Claude Code가 이 파일에 직접 쓰고 이 Mac에만 해당하는 키도 들어 있기 때문이다. 저장소 값이 이기고, 목록은 없는 항목만 더하고, 나머지 키는 그대로 둔다.
 
 ## 패키지 추가·제거
 
