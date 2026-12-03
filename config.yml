@@ -71,6 +71,7 @@ homebrew_cask_apps:
   - aldente
   - android-commandlinetools
   - android-platform-tools
+  - antigravity-cli
   - battle-net
   - bitwarden
   - caffeine
