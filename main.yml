@@ -12,6 +12,16 @@
         - "{{ playbook_dir }}/config.yml"
       tags: ['always']
 
+    # Before the Homebrew role, which installs from the Brewfile in this repo.
+    - name: Clone dotfiles repository.
+      ansible.builtin.git:
+        repo: "{{ dotfiles_repo_url }}"
+        dest: "{{ dotfiles_dir }}"
+        version: main
+        update: false
+      when: dotfiles_repo_url is defined
+      tags: ['homebrew', 'post']
+
   roles:
     - role: elliotweiser.osx-command-line-tools
     - role: geerlingguy.mac.homebrew

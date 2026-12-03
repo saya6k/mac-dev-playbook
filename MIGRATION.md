@@ -24,10 +24,10 @@ App Store에 먼저 로그인해야 카카오톡이 설치된다. 그 다음 실
 ansible-playbook main.yml --ask-become-pass
 ```
 
-일부만 다시 돌릴 때: `--tags homebrew`, `--tags mas`, `--tags post`
+일부만 다시 돌릴 때: `--tags homebrew`, `--tags post`
 
 ## 3. 제외한 것
 
 - npm 전역 패키지: `dkmaker-mcp-rest-api`, `mcp-grocy-api`
 - 쓰지 않는 Homebrew 탭 9개
-- dotfiles 저장소의 Brewfile, uv 설치 (`curl -LsSf https://astral.sh/uv/install.sh | sh`로 직접 설치)
+- uv 설치 (`curl -LsSf https://astral.sh/uv/install.sh | sh`로 직접 설치)
