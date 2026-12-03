@@ -49,6 +49,7 @@ upstream 기능 중 아래는 꺼 두었다 (`config.yml`).
 | `config/.zshrc-local.macos` | `~/.zshrc-local` |
 | `config/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.config/opencode/AGENTS.md` |
 | `config/opencode.json` | `~/.config/opencode/opencode.json` |
+| `config/claude/skills/agy-delegate/` | `~/.claude/skills/agy-delegate` |
 
 그 자리에 심링크가 아닌 일반 파일이 있으면 `.bak`으로 옮긴 뒤 연결한다.
 git 이름과 이메일은 `config.yml`의 값으로 `~/.gitconfig.local`에 쓴다 (이미 있으면 그대로 둔다).

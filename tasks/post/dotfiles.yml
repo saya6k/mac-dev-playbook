@@ -47,6 +47,7 @@
     mode: "0755"
   loop:
     - .claude
+    - .claude/skills
     - .config/opencode
 
 - name: Define dotfile links.
@@ -59,6 +60,7 @@
       - {src: config/AGENTS.md, dest: .claude/CLAUDE.md}
       - {src: config/AGENTS.md, dest: .config/opencode/AGENTS.md}
       - {src: config/opencode.json, dest: .config/opencode/opencode.json}
+      - {src: config/claude/skills/agy-delegate, dest: .claude/skills/agy-delegate}
 
 - name: Check existing dotfiles.
   ansible.builtin.stat:
