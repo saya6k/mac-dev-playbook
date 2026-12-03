@@ -12,8 +12,9 @@
 
 ```bash
 xcode-select --install
-pip3 install --user ansible
-export PATH="$HOME/Library/Python/3.9/bin:$PATH"
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv tool install ansible-core
 
 git clone https://github.com/saya6k/mac-dev-playbook.git ~/Projects/mac-dev-playbook
 cd ~/Projects/mac-dev-playbook
