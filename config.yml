@@ -1,6 +1,5 @@
 ---
-# Overrides for default.config.yml. Generated from the packages installed on
-# the previous Mac (2026-11-03).
+# Overrides for default.config.yml.
 
 # upstream dotfiles role expects files at the repo root; saya6k/dotfiles keeps
 # them under config/, so tasks/post/dotfiles.yml links them instead.
@@ -9,100 +8,20 @@ configure_terminal: false
 configure_osx: false
 configure_dock: false
 
-# Used by tasks/post/dotfiles.yml.
+# Used by main.yml and tasks/post/dotfiles.yml.
 dotfiles_repo_url: https://github.com/saya6k/dotfiles.git
 dotfiles_dir: "{{ ansible_env.HOME }}/Projects/dotfiles"
 git_user_name: Lee
 git_user_email: 63517312+saya6k@users.noreply.github.com
 
-homebrew_taps:
-  - filosottile/musl-cross
-
-homebrew_installed_packages:
-  - adb-enhanced
-  - automake
-  - bash
-  - bat
-  - cmake
-  - container
-  - coreutils
-  - dotnet
-  - dtc
-  - e2fsprogs
-  - epubcheck
-  - eza
-  - fastfetch
-  - fd
-  - ffmpeg
-  - filosottile/musl-cross/musl-cross
-  - fzf
-  - gdb
-  - gh
-  - git
-  - git-filter-repo
-  - hadolint
-  - jadx
-  - libarchive
-  - librsvg
-  - libtool
-  - luajit
-  - luarocks
-  - lzop
-  - mas
-  - openjdk@17
-  - poppler
-  - ppsspp
-  - pre-commit
-  - radare2
-  - sevenzip
-  - shellcheck
-  - sshpass
-  - starship
-  - tree
-  - xdelta
-  - zig
-  - zoxide
-  - zsh
-
-homebrew_cask_apps:
-  - 4k-video-downloader-plus
-  - adguard
-  - aldente
-  - android-commandlinetools
-  - android-platform-tools
-  - antigravity-cli
-  - battle-net
-  - bitwarden
-  - caffeine
-  - claude-code@latest
-  - codexbar
-  - discord
-  - element
-  - google-chrome
-  - grandperspective
-  - hiddenbar
-  - home-assistant
-  - hop
-  - iina
-  - karabiner-elements
-  - keka
-  - nordvpn
-  - openlogi
-  - rew
-  - ridibooks
-  - safe-exam-browser
-  - silicon-labs-vcp-driver
-  - spotify
-  - stats
-  - steam
-  - telegram
-  - visual-studio-code
-  - wifiman
-
-# Requires being signed in to the App Store first.
-mas_installed_apps:
-  - id: 869223134
-    name: KakaoTalk
+# Packages, casks, taps and App Store apps come from the Brewfile in the
+# dotfiles repo, which main.yml clones before the Homebrew role runs.
+homebrew_use_brewfile: true
+homebrew_brewfile_dir: "{{ dotfiles_dir }}"
+homebrew_taps: []
+homebrew_installed_packages: []
+homebrew_cask_apps: []
+mas_installed_apps: []
 
 post_provision_tasks:
   - "{{ playbook_dir }}/tasks/post/*.yml"

@@ -2,13 +2,6 @@
 # Mirrors the linking done by saya6k/dotfiles install.sh (minus Brewfile and uv,
 # since packages are managed by this playbook), plus its Claude Code settings merge.
 
-- name: Clone dotfiles repository.
-  ansible.builtin.git:
-    repo: "{{ dotfiles_repo_url }}"
-    dest: "{{ dotfiles_dir }}"
-    version: main
-    update: false
-
 - name: Check for Oh My Zsh.
   ansible.builtin.stat:
     path: "{{ ansible_env.HOME }}/.oh-my-zsh"

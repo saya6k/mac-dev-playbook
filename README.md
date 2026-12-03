@@ -29,7 +29,7 @@ Homebrew 명령이 실패하면 `brew doctor`로 원인을 확인한다.
 | 파일 | 내용 |
 |---|---|
 | `default.config.yml` | upstream 기본값. 직접 고치지 않는다. |
-| `config.yml` | 내 설정. Homebrew 패키지·cask·탭, App Store 앱, dotfiles 저장소, git 사용자 정보 |
+| `config.yml` | 내 설정. dotfiles 저장소, git 사용자 정보. 패키지 목록은 dotfiles의 `Brewfile`을 쓴다 |
 | `tasks/post/dotfiles.yml` | [saya6k/dotfiles](https://github.com/saya6k/dotfiles)를 클론해 `config/` 파일을 `~`에 심링크로 연결하고 Oh My Zsh를 설치한다 |
 | `MIGRATION.md` | 새 Mac 이전 절차, 따로 옮길 파일, 수동 설치 앱 목록 |
 
@@ -58,11 +58,10 @@ git 이름과 이메일은 `config.yml`의 값으로 `~/.gitconfig.local`에 쓴
 
 ## 패키지 추가·제거
 
-`config.yml`의 목록을 고친 뒤 해당 태그만 다시 실행한다.
+formula, cask, 탭, App Store 앱은 모두 [dotfiles의 `Brewfile`](https://github.com/saya6k/dotfiles/blob/main/Brewfile) 하나로 관리한다. 그 파일을 고친 뒤 다음을 실행한다.
 
 ```bash
-ansible-playbook main.yml -K --tags homebrew   # formula, cask, 탭
-ansible-playbook main.yml -K --tags mas        # App Store 앱
+ansible-playbook main.yml -K --tags homebrew   # Brewfile 설치
 ansible-playbook main.yml -K --tags post       # dotfiles
 ```
 
